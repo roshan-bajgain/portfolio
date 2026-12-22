@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- Colour tokens. Change a value here and the whole site follows. ---------- */
+:root {
+  color-scheme: light;
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --raised: #eceef2;
+  --line: rgb(17 19 24 / 0.11);
+  --line-strong: rgb(17 19 24 / 0.22);
+  --fg: #111318;
+  --muted: #555b69;
+  --accent: #2f57eb;
+  --accent-text: #274bd0;
+  --accent-soft: rgb(47 87 235 / 0.09);
+  --glow: rgb(47 87 235 / 0.13);
+  --shadow: 0 24px 60px -28px rgb(17 19 24 / 0.28);
+  --danger: #b4232f;
+  --ok: #1b7a4b;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0c0d10;
+  --surface: #131519;
+  --raised: #1b1e24;
+  --line: rgb(255 255 255 / 0.085);
+  --line-strong: rgb(255 255 255 / 0.19);
+  --fg: #f3f4f6;
+  --muted: #a1a7b3;
+  --accent: #3a63f5;
+  --accent-text: #93aeff;
+  --accent-soft: rgb(79 124 255 / 0.13);
+  --glow: rgb(58 99 245 / 0.24);
+  --shadow: 0 30px 70px -30px rgb(0 0 0 / 0.85);
+  --danger: #ff8d92;
+  --ok: #6fd3a0;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --shadow-lift: var(--shadow);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --text-display: clamp(2.75rem, 1.6rem + 4.6vw, 5.5rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.045em;
+  --text-title: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
+  --text-title--line-height: 1.04;
+  --text-title--letter-spacing: -0.035em;
+
+  --animate-marquee: marquee 48s linear infinite;
+  --animate-drift: drift 22s ease-in-out infinite alternate;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-pulse-down: pulse-down 2.6s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes drift {
+  from { transform: translate3d(-6%, -4%, 0) scale(1); }
+  to { transform: translate3d(8%, 7%, 0) scale(1.15); }
+}
+@keyframes float {
+  50% { transform: translateY(-7px); }
+}
+@keyframes pulse-down {
+  0% { transform: translateY(-14px); opacity: 0; }
+  25%, 75% { opacity: 1; }
+  100% { transform: translateY(var(--travel)); opacity: 0; }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  section[id] { scroll-margin-top: 4.5rem; }
+  h1, h2, h3 { text-wrap: balance; font-weight: 500; }
+  p { text-wrap: pretty; }
+  button:not(:disabled) { cursor: pointer; }
+  ::selection { background: var(--accent); color: #fff; }
+  :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 77rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* Visitors who ask their device for less motion get a still page. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  @page { margin: 13mm; }
+  /* The page margins take the theme colour too, so force the light one on paper. */
+  html[data-theme], body { background: #fff !important; color-scheme: light; }
+}

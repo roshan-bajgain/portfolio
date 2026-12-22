@@ -1,0 +1,11 @@
+# Overrides the settings saved in Netlify for the old React app.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Runs pages and the contact API on Netlify. Without it the site answers 404.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
