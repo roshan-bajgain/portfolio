@@ -17,7 +17,7 @@ export const site = {
 
 export const socials = [
   { id: "github", label: "GitHub", handle: "roshan-bajgain", url: "https://github.com/roshan-bajgain" },
-  { id: "linkedin", label: "LinkedIn", handle: "roshan-bazgain", url: "https://www.linkedin.com/in/roshan-bazgain/" },
+  { id: "linkedin", label: "LinkedIn", handle: "roshan-bajgain", url: "https://www.linkedin.com/in/roshan-bajgain/" },
 ] as const;
 
 export const navigation = [
