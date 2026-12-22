@@ -6,10 +6,15 @@ import { projectsUsing } from "@/lib/evidence";
 import { cn } from "@/lib/utils";
 
 const spans: Record<string, string> = {
-  frontend: "lg:col-span-6",
-  backend: "lg:col-span-6",
-  database: "lg:col-span-5",
-  tools: "lg:col-span-7",
+  frontend: "lg:row-span-2",
+  tools: "lg:col-span-2",
+};
+
+/** Short groups sit in one row on wide screens. */
+const lists: Record<string, string> = {
+  backend: "xl:grid-cols-3 xl:gap-x-5",
+  database: "xl:grid-cols-3 xl:gap-x-5",
+  tools: "lg:grid-cols-5",
 };
 
 function SkillRow({ name }: { name: SkillName }) {
@@ -34,7 +39,7 @@ export function Skills() {
         <SectionHeading title="Technical skills">
           The names under a skill are projects where I used it. Their code is linked below.
         </SectionHeading>
-        <div className="grid gap-4 lg:grid-cols-12">
+        <div className="grid gap-4 lg:grid-cols-2">
           {skillGroups.map((group, index) => (
             <Reveal
               key={group.id}
@@ -43,7 +48,7 @@ export function Skills() {
             >
               <h3 className="text-2xl tracking-tight">{group.title}</h3>
               <p className="mt-1 mb-6 text-muted">{group.summary}</p>
-              <ul className={cn("grid gap-x-8", group.id !== "database" && "sm:grid-cols-2")}>
+              <ul className={cn("grid gap-x-8 sm:grid-cols-2", lists[group.id])}>
                 {group.skills.map((name) => (
                   <SkillRow key={name} name={name} />
                 ))}
