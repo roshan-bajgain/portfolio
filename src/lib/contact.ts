@@ -1,4 +1,4 @@
-/** Validation shared by the form in the browser and the API route on the server. */
+/** Reads and checks what the visitor typed in the contact form. */
 export type ContactFields = { name: string; email: string; subject: string; message: string };
 export type ContactErrors = Partial<Record<keyof ContactFields, string>>;
 
@@ -9,7 +9,6 @@ export function readContactFields(source: Record<string, unknown>): ContactField
   return {
     name: text(source.name),
     email: text(source.email),
-    // A line break here could be used to inject extra email headers.
     subject: text(source.subject).replace(/\s+/g, " "),
     message: text(source.message),
   };

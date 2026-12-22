@@ -11,6 +11,11 @@ export const site = {
   tagline: "Web applications, from the interface to the database.",
   location: "Nepal (UTC+5:45)",
   email: "roshan.bazgain@gmail.com",
+  /**
+   * Your Formspree form address, for example "https://formspree.io/f/abcdwxyz".
+   * While it is empty, the contact form opens the visitor's email app instead.
+   */
+  formspreeUrl: "https://formspree.io/f/myejnrgg" as string,
   /** File inside /public. Replace the file and keep the name, or change this path. */
   resume: "/Roshan-Bajgain-Resume.pdf",
 } as const;

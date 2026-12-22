@@ -10,7 +10,6 @@ These need you, because the information was not in your GitHub.
 2. **Check the wording about you** in `src/data/about.ts`. It was written from your brief, your old portfolio and your GitHub profile.
 3. **Read the resume once more.** `public/Roshan-Bajgain-Resume.pdf` is an improved version of the one you sent. Its file includes your phone number, so anyone who downloads it can see that.
 4. **Repair the Doctor Appointment demo.** The page opens, but its server could not reach MongoDB when tested on 22 December 2026, so no doctors load. The "Live demo" button is hidden until you fix it. Check that the MongoDB Atlas cluster is running, that its network access allows Vercel, and that the connection string is set in Vercel. Then uncomment `liveUrl` in `src/data/projects.ts`.
-5. **Turn on the contact form** (see "Contact form" in part 3). Until then it opens the visitor's email app.
 
 You can see blanks by running `npm run dev`: they carry a "Draft" label. They never appear on the published site.
 
@@ -19,8 +18,7 @@ You can see blanks by running `npm run dev`: they carry a "Draft" label. They ne
 The site is live at [roshanbajgain.netlify.app](https://roshanbajgain.netlify.app). Netlify builds it with the settings in `netlify.toml`.
 
 1. To publish a change, push or merge it into `main`. Netlify updates the site in a minute or two.
-2. To make the contact form send email, open the site in Netlify, add `RESEND_API_KEY` under Environment variables, and deploy again.
-3. If you add your own domain, also set `NEXT_PUBLIC_SITE_URL` to its full address.
+2. If you add your own domain, also set `NEXT_PUBLIC_SITE_URL` to its full address.
 
 Vercel works too: import the repository at [vercel.com/new](https://vercel.com/new) and keep the default settings.
 
@@ -115,14 +113,13 @@ Reads `data/experience.ts`. Entries with `draft: true` are removed when the site
 
 **To replace a screenshot:** save the new image over the old one with the same file name. A width of about 1800 pixels in 8:5 shape works best.
 
-### Contact form (`components/contact-form.tsx`, `app/api/contact/route.ts`)
+### Contact form (`components/contact-form.tsx`)
 
 1. The browser checks the fields with `lib/contact.ts` and shows an error next to each problem.
-2. The form sends the message to `/api/contact`, which runs on the server and checks everything again.
-3. The server passes it to [Resend](https://resend.com), which emails you. Your key stays on the server.
-4. The visitor sees a success message, or an error with a link to send it by email instead.
+2. The form sends the message to [Formspree](https://formspree.io), which emails it to you. When you press Reply, your answer goes to the visitor.
+3. The visitor sees a success message, or an error with a link to send it by email instead.
 
-**To turn it on:** create a Resend account with the email address where you want messages, create an API key, and set `RESEND_API_KEY`. Use `.env.local` on your computer (copy `.env.example`) and Environment variables in Netlify. Then deploy again. Without your own verified domain, Resend delivers only to the address you signed up with, which is enough here.
+The address of your Formspree form is `formspreeUrl` in `src/data/site.ts`. It is safe to publish. If you empty it, the form opens the visitor's email app instead. The free plan covered 50 messages a month in December 2026.
 
 A hidden field catches simple spam bots.
 

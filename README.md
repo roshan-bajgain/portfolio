@@ -11,7 +11,7 @@ My portfolio as a full-stack developer working in React, Next.js, Python and Fas
 - Dark and light themes, with the visitor's choice remembered
 - Project showcase with screenshots and links to the code
 - Skills matched to the projects that use them
-- Contact form with validation, which opens the visitor's email app until an email key is set
+- Contact form with validation that sends messages by email
 - Scroll animations that respect the reduced-motion setting
 - Responsive layout, keyboard navigation, sitemap and link previews
 
