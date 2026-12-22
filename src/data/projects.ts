@@ -61,7 +61,9 @@ export const projects: Project[] = [
     images: [
       { src: doctorList, label: "Find a doctor", alt: "Doctor Appointment System page listing available doctors with speciality filters" },
     ],
-    liveUrl: "https://doctor-appoinment-system-front-end.vercel.app/",
+    // The demo opens, but its database is not answering, so no doctors load.
+    // Fix the database connection, then remove the slashes below to show the button.
+    // liveUrl: "https://doctor-appoinment-system-front-end.vercel.app/",
     repos: [
       { label: "Front-end code", url: "https://github.com/roshan-bajgain/Doctor_Appoinment_System_Front-end" },
       { label: "Back-end code", url: "https://github.com/roshan-bajgain/Doctor_Appoinment_System_Back-end" },
