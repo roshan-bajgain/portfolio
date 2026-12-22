@@ -1,8 +1,8 @@
 # How this portfolio works
 
-This guide has three parts: what to change before you publish, how the site was built step by step, and how each feature works.
+This guide has three parts: what is left for you to do, how the site was built step by step, and how each feature works.
 
-## 1. Before you publish
+## 1. Left for you to do
 
 These need you, because the information was not in your GitHub.
 
@@ -14,11 +14,11 @@ These need you, because the information was not in your GitHub.
 
 You can see blanks by running `npm run dev`: they carry a "Draft" label. They never appear on the published site.
 
-### Put it online
+### Publish changes
 
-Your repository is already connected to Netlify, which hosts your old portfolio. `netlify.toml` tells it how to build the new one.
+The site is live at [calm-parfait-f508cb.netlify.app](https://calm-parfait-f508cb.netlify.app). Netlify builds it with the settings in `netlify.toml`.
 
-1. Merge the pull request into `main`. Netlify then builds and publishes the site at your current address. Every later push to `main` does the same.
+1. To publish a change, push or merge it into `main`. Netlify updates the site in a minute or two.
 2. To make the contact form send email, open the site in Netlify, add `RESEND_API_KEY` under Environment variables, and deploy again.
 3. If you add your own domain, also set `NEXT_PUBLIC_SITE_URL` to its full address.
 
