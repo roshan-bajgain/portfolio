@@ -37,7 +37,7 @@ const layers: { id: string; label: string; caption: string; content: ReactNode }
   {
     id: "api",
     label: "API",
-    caption: "Express checks who is asking and that the slot is still free.",
+    caption: "The API checks who is asking and that the slot is still free.",
     content: (
       <pre className="font-mono text-[13px] leading-[1.75]">
         <span className="text-accent-text">POST</span> /api/user/book-appointment{"\n"}
