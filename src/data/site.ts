@@ -15,7 +15,7 @@ export const site = {
    * Your Formspree form address, for example "https://formspree.io/f/abcdwxyz".
    * While it is empty, the contact form opens the visitor's email app instead.
    */
-  formspreeUrl: "" as string,
+  formspreeUrl: "https://formspree.io/f/myejnrgg" as string,
   /** File inside /public. Replace the file and keep the name, or change this path. */
   resume: "/Roshan-Bajgain-Resume.pdf",
 } as const;

@@ -10,7 +10,6 @@ These need you, because the information was not in your GitHub.
 2. **Check the wording about you** in `src/data/about.ts`. It was written from your brief, your old portfolio and your GitHub profile.
 3. **Read the resume once more.** `public/Roshan-Bajgain-Resume.pdf` is an improved version of the one you sent. Its file includes your phone number, so anyone who downloads it can see that.
 4. **Repair the Doctor Appointment demo.** The page opens, but its server could not reach MongoDB when tested on 22 December 2026, so no doctors load. The "Live demo" button is hidden until you fix it. Check that the MongoDB Atlas cluster is running, that its network access allows Vercel, and that the connection string is set in Vercel. Then uncomment `liveUrl` in `src/data/projects.ts`.
-5. **Turn on the contact form** (see "Contact form" in part 3). Until then it opens the visitor's email app.
 
 You can see blanks by running `npm run dev`: they carry a "Draft" label. They never appear on the published site.
 
