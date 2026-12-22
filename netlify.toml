@@ -1,0 +1,7 @@
+# Overrides the settings saved in Netlify for the old React app.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"

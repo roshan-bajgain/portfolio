@@ -14,12 +14,15 @@ These need you, because the information was not in your GitHub.
 
 You can see blanks by running `npm run dev`: they carry a "Draft" label. They never appear on the published site.
 
-### Put it online with Vercel
+### Put it online
 
-1. Go to [vercel.com/new](https://vercel.com/new) and import this repository. Vercel detects Next.js, so keep the default settings.
-2. Under Environment Variables, add `RESEND_API_KEY` if you want the contact form to send email.
-3. Press Deploy. Every later push to the main branch publishes automatically.
-4. If you buy a domain, also add `NEXT_PUBLIC_SITE_URL` with its full address and deploy again.
+Your repository is already connected to Netlify, which hosts your old portfolio. `netlify.toml` tells it how to build the new one.
+
+1. Merge the pull request into `main`. Netlify then builds and publishes the site at your current address. Every later push to `main` does the same.
+2. To make the contact form send email, open the site in Netlify, add `RESEND_API_KEY` under Environment variables, and deploy again.
+3. If you add your own domain, also set `NEXT_PUBLIC_SITE_URL` to its full address.
+
+Vercel works too: import the repository at [vercel.com/new](https://vercel.com/new) and keep the default settings.
 
 ## 2. What was built, step by step
 
@@ -119,7 +122,7 @@ Reads `data/experience.ts`. Entries with `draft: true` are removed when the site
 3. The server passes it to [Resend](https://resend.com), which emails you. Your key stays on the server.
 4. The visitor sees a success message, or an error with a link to send it by email instead.
 
-**To turn it on:** create a Resend account with the email address where you want messages, create an API key, and set `RESEND_API_KEY`. Use `.env.local` on your computer (copy `.env.example`) and Environment Variables on Vercel. Then deploy again. Without your own verified domain, Resend delivers only to the address you signed up with, which is enough here.
+**To turn it on:** create a Resend account with the email address where you want messages, create an API key, and set `RESEND_API_KEY`. Use `.env.local` on your computer (copy `.env.example`) and Environment variables in Netlify. Then deploy again. Without your own verified domain, Resend delivers only to the address you signed up with, which is enough here.
 
 A hidden field catches simple spam bots.
 
