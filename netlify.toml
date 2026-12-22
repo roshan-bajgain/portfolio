@@ -5,3 +5,7 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Runs pages and the contact API on Netlify. Without it the site answers 404.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
