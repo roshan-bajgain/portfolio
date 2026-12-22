@@ -4,7 +4,7 @@ export const about = {
   paragraphs: [
     {
       title: "Background",
-      text: "I hold a BCA from Vedas Campus and completed 1,300+ hours of full-stack training at Microverse, where I also mentored and reviewed code for junior developers. Today I build e-commerce features at Quintpros Technology with React and Django.",
+      text: "I hold a BCA from Vedas Campus and completed 1,300+ hours of full-stack training at Microverse, where I also mentored and reviewed code for junior developers. In 2026 I interned at Quintpros Technology, building e-commerce features with React and Django.",
     },
     {
       title: "How I work",

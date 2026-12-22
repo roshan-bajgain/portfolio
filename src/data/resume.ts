@@ -6,7 +6,7 @@ export const resume = {
   title: "Full-Stack Developer, React.js and Next.js",
   phone: "+977 9810088449",
   summary:
-    "Full-stack developer, strongest in React, building e-commerce features and REST APIs at Quintpros Technology. BCA graduate with 1,300+ hours of full-stack training at Microverse, where I also mentored and reviewed code for junior developers. 15+ projects built alone and in remote teams. Looking for a React or full-stack role.",
+    "BCA graduate and full-stack developer, strongest in React. Interned at Quintpros Technology, building e-commerce features and REST APIs with React and Django. Completed 1,300+ hours of full-stack training at Microverse, where I also mentored and reviewed code for junior developers. 15+ projects built alone and in remote teams. Looking for a React or full-stack role.",
   skills: [
     { label: "Frontend", items: "JavaScript, TypeScript, React.js, Next.js, Redux, Tailwind CSS, HTML5, CSS3" },
     { label: "Backend", items: "Node.js, Express.js, Python, Django, FastAPI, Ruby on Rails, REST APIs" },

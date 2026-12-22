@@ -15,14 +15,14 @@ export type TimelineEntry = {
 
 const entries: TimelineEntry[] = [
   {
-    kind: "Development",
-    role: "Full-Stack Web Developer",
+    kind: "Internship",
+    role: "Full-Stack Developer Intern",
     organization: "Quintpros Technology, remote",
-    period: "Jan 2026 – Present",
+    period: "Jan 2026 – Apr 2026",
     responsibilities: [
-      "Build responsive pages and reusable React components for an e-commerce site.",
-      "Develop REST APIs and connect them to the React front end.",
-      "Completed a 3-month internship in React and Django.",
+      "Built responsive pages and reusable React components for an e-commerce site.",
+      "Developed basic REST APIs and connected them to the React front end.",
+      "Learned Django on the job and worked across the front end and back end.",
     ],
     technologies: ["React.js", "Django", "REST APIs"],
   },
