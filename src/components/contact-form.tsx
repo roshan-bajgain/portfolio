@@ -11,10 +11,11 @@ type Status =
   | { state: "failed"; message: string; fields: ContactFields };
 
 /**
- * `canSend` is true when an email service is configured on the server.
+ * `sendTo` is the Formspree address from data/site.ts. Formspree emails you each message.
  * Without one, the form opens the visitor's own email app instead of pretending.
  */
-export function ContactForm({ canSend, email }: { canSend: boolean; email: string }) {
+export function ContactForm({ sendTo, email }: { sendTo: string; email: string }) {
+  const canSend = sendTo !== "";
   const formRef = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<Status>({ state: "idle" });
@@ -28,8 +29,8 @@ export function ContactForm({ canSend, email }: { canSend: boolean; email: strin
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
-    const raw = Object.fromEntries(new FormData(form));
-    const fields = readContactFields(raw);
+    const data = new FormData(form);
+    const fields = readContactFields(Object.fromEntries(data));
 
     const found = validateContact(fields);
     setStatus({ state: "idle" });
@@ -44,19 +45,15 @@ export function ContactForm({ canSend, email }: { canSend: boolean; email: strin
 
     setStatus({ state: "sending" });
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...fields, website: raw.website }),
-      });
+      for (const [name, value] of Object.entries(fields)) data.set(name, value);
+      const response = await fetch(sendTo, { method: "POST", headers: { Accept: "application/json" }, body: data });
       if (response.ok) {
         form.reset();
         setStatus({ state: "sent" });
         return;
       }
-      const result: { message?: string; errors?: ContactErrors } = await response.json().catch(() => ({}));
-      if (result.errors) showErrors(result.errors);
-      setStatus({ state: "failed", message: result.message ?? "The message could not be sent.", fields });
+      console.error("Contact form:", response.status, await response.text());
+      setStatus({ state: "failed", message: "The message could not be sent.", fields });
     } catch {
       setStatus({ state: "failed", message: "The message could not be sent. Check your connection.", fields });
     }
@@ -72,8 +69,8 @@ export function ContactForm({ canSend, email }: { canSend: boolean; email: strin
         <Field label="Subject" name="subject" error={errors.subject} className="sm:col-span-2" />
         <Field label="Message" name="message" multiline error={errors.message} className="sm:col-span-2" />
       </div>
-      {/* Spam trap: invisible to people, tempting to bots. */}
-      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px]" />
+      {/* Spam trap: invisible to people, tempting to bots. Formspree drops messages that fill it in. */}
+      <input name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px]" />
 
       <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
         <Button type="submit" size="lg" disabled={sending}>

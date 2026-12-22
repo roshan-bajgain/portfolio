@@ -41,7 +41,7 @@ export function Contact() {
           </ul>
         </Reveal>
         <Reveal delay={0.1}>
-          <ContactForm canSend={Boolean(process.env.RESEND_API_KEY)} email={site.email} />
+          <ContactForm sendTo={site.formspreeUrl} email={site.email} />
         </Reveal>
       </div>
     </section>
