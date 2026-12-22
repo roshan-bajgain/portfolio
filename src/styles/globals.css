@@ -124,5 +124,6 @@
 
 @media print {
   @page { margin: 13mm; }
-  html, body { background: #fff !important; color-scheme: light; }
+  /* The page margins take the theme colour too, so force the light one on paper. */
+  html[data-theme], body { background: #fff !important; color-scheme: light; }
 }

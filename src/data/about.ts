@@ -4,7 +4,7 @@ export const about = {
   paragraphs: [
     {
       title: "Background",
-      text: "I started with plain HTML, CSS and JavaScript pages, trained through Microverse, and moved on to React, Redux and Ruby on Rails. I later worked there as a Technical Support Engineer, helping junior developers through their own projects.",
+      text: "I hold a BCA from Vedas Campus and completed 1,300+ hours of full-stack training at Microverse, where I also mentored and reviewed code for junior developers. Today I build e-commerce features at Quintpros Technology with React and Django.",
     },
     {
       title: "How I work",
@@ -12,7 +12,7 @@ export const about = {
     },
     {
       title: "What I'm learning",
-      text: "My recent work moved into TypeScript, Next.js and Python with FastAPI. I pick up a new tool by building something real with it. Away from the keyboard, I hike and take photographs.",
+      text: "My recent work moved into TypeScript, Next.js and Python with Django and FastAPI. I pick up a new tool by building something real with it. Away from the keyboard, I hike and take photographs.",
     },
   ],
   facts: [

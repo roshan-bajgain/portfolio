@@ -10,7 +10,7 @@ export const skillGroups = [
     id: "backend",
     title: "Backend",
     summary: "The logic and endpoints behind them.",
-    skills: ["Node.js", "Express.js", "Python", "Ruby on Rails", "REST APIs"],
+    skills: ["Node.js", "Express.js", "Python", "Django", "Ruby on Rails", "REST APIs"],
   },
   {
     id: "database",

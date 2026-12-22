@@ -6,13 +6,13 @@ This guide has three parts: what to change before you publish, how the site was 
 
 These need you, because the information was not in your GitHub.
 
-1. **Fill in your experience.** Open `src/data/experience.ts`. Internship, degree and certificate are blanks marked `draft: true`. Replace the text, then delete the `draft: true` line. Add a `period` to both Microverse entries.
+1. **Add certificates, if you have any.** Open `src/data/experience.ts`. The certificate entry is a blank marked `draft: true`. Replace the text, then delete the `draft: true` line.
 2. **Check the wording about you** in `src/data/about.ts`. It was written from your brief, your old portfolio and your GitHub profile.
-3. **Replace the resume.** `public/Roshan-Bajgain-Resume.pdf` was generated from the site's data. If you have your own, save it there under the same name.
+3. **Read the resume once more.** `public/Roshan-Bajgain-Resume.pdf` is an improved version of the one you sent. Its file includes your phone number, so anyone who downloads it can see that.
 4. **Repair the Doctor Appointment demo.** The page opens, but its server could not reach MongoDB when tested on 22 December 2026, so no doctors load. The "Live demo" button is hidden until you fix it. Check that the MongoDB Atlas cluster is running, that its network access allows Vercel, and that the connection string is set in Vercel. Then uncomment `liveUrl` in `src/data/projects.ts`.
 5. **Turn on the contact form** (see "Contact form" in part 3). Until then it opens the visitor's email app.
 
-You can see your blanks by running `npm run dev`: they carry a "Draft" label. They never appear on the published site.
+You can see blanks by running `npm run dev`: they carry a "Draft" label. They never appear on the published site.
 
 ### Put it online with Vercel
 
@@ -25,7 +25,7 @@ You can see your blanks by running `npm run dev`: they carry a "Draft" label. Th
 
 ### Step 1: Found real content
 
-Your GitHub was read first, so the site shows real work instead of filler. That gave the project features, technology lists, repository links, LinkedIn address, email and your Microverse roles.
+Your GitHub was read first, so the site shows real work instead of filler. That gave the project features, technology lists, repository links, LinkedIn address and email. Your jobs, degree and dates came from the resume you sent.
 
 ### Step 2: Took real screenshots
 
@@ -129,7 +129,7 @@ The button changes `data-theme` on the page, which swaps the colour tokens, and 
 
 ### Resume
 
-The download is the PDF in `public`. `/resume` is a printable page made from the same data files. After you update your data, open `/resume`, print it, choose "Save as PDF" and save over the old file.
+The download is the PDF in `public`. `/resume` is a printable page. Jobs and education come from `src/data/experience.ts`, and the summary, skills and projects from `src/data/resume.ts`. After you update your data, open `/resume`, print it, choose "Save as PDF" and save over the old file.
 
 ### Reduced motion
 
@@ -148,6 +148,7 @@ Most sections are server components, which send finished HTML and little JavaScr
 | Skills | `src/data/skills.ts`, with a logo in `src/components/icons/tech-icon.tsx` for a new one |
 | Experience, education, certificates | `src/data/experience.ts` |
 | Projects | `src/data/projects.ts` |
+| Resume summary, skills, projects and phone | `src/data/resume.ts` |
 | What I do | `src/data/services.ts` |
 | Colours | The top of `src/styles/globals.css` |
 | Section order | `src/app/page.tsx` |

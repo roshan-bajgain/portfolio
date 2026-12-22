@@ -6,8 +6,8 @@ import { projectsUsing } from "@/lib/evidence";
 import { cn } from "@/lib/utils";
 
 const spans: Record<string, string> = {
-  frontend: "lg:col-span-7",
-  backend: "lg:col-span-5",
+  frontend: "lg:col-span-6",
+  backend: "lg:col-span-6",
   database: "lg:col-span-5",
   tools: "lg:col-span-7",
 };
@@ -43,7 +43,7 @@ export function Skills() {
             >
               <h3 className="text-2xl tracking-tight">{group.title}</h3>
               <p className="mt-1 mb-6 text-muted">{group.summary}</p>
-              <ul className={cn("grid gap-x-8", (group.id === "frontend" || group.id === "tools") && "sm:grid-cols-2")}>
+              <ul className={cn("grid gap-x-8", group.id !== "database" && "sm:grid-cols-2")}>
                 {group.skills.map((name) => (
                   <SkillRow key={name} name={name} />
                 ))}

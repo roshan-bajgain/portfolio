@@ -1,5 +1,5 @@
 export type TimelineEntry = {
-  kind: "Development" | "Technical support" | "Internship" | "Education" | "Certification";
+  kind: "Development" | "Technical support" | "Mentoring" | "Internship" | "Education" | "Certification";
   role: string;
   organization: string;
   /** For example "Jan 2023 – Jun 2023". Leave out if unknown: the site then shows no date. */
@@ -16,52 +16,53 @@ export type TimelineEntry = {
 const entries: TimelineEntry[] = [
   {
     kind: "Development",
-    role: "Full-Stack Developer",
-    organization: "Independent and team projects",
-    period: "2021 – Present",
+    role: "Full-Stack Web Developer",
+    organization: "Quintpros Technology, remote",
+    period: "Jan 2026 – Present",
     responsibilities: [
-      "Built the database, sign-in, APIs and portal screens of a student performance system with a teammate.",
-      "Built and deployed the front end and back end of a doctor appointment system.",
-      "Built an online shop with a Ruby on Rails API and a React and Redux front end.",
+      "Build responsive pages and reusable React components for an e-commerce site.",
+      "Develop REST APIs and connect them to the React front end.",
+      "Completed a 3-month internship in React and Django.",
     ],
-    technologies: ["React.js", "Next.js", "Node.js", "Python", "Ruby on Rails", "PostgreSQL", "MongoDB"],
-  },
-  {
-    kind: "Internship",
-    role: "Your internship role",
-    organization: "Company name",
-    period: "Start – End",
-    responsibilities: ["What you built or were responsible for."],
-    technologies: ["Tools you used"],
-    draft: true,
+    technologies: ["React.js", "Django", "REST APIs"],
   },
   {
     kind: "Technical support",
-    role: "Technical Support Engineer",
-    organization: "Microverse",
-    // period: "Start – End",
+    role: "Technical Support Engineer, Code Reviewer",
+    organization: "Microverse, remote",
+    period: "Mar 2022 – Jul 2022",
     responsibilities: [
-      "Gave technical help to junior developers.",
-      "Guided them through problems in their own projects.",
+      "Held weekly code reviews with junior web developers.",
+      "Wrote and documented coding standards for the team.",
     ],
-    technologies: ["JavaScript", "React.js", "Ruby on Rails", "Git"],
+    technologies: ["JavaScript", "React.js", "Git", "GitHub"],
   },
   {
-    kind: "Education",
-    role: "Full-stack web development program",
-    organization: "Microverse",
-    // period: "Start – End",
-    responsibilities: ["Practised pair programming, code review and shipping projects with other developers online."],
-    technologies: ["JavaScript", "React.js", "Redux", "Ruby on Rails", "PostgreSQL"],
-  },
-  {
-    kind: "Education",
-    role: "Your degree",
-    organization: "College or university name",
-    period: "Start – End",
-    responsibilities: ["Main subjects or final-year project."],
+    kind: "Mentoring",
+    role: "Volunteer Mentor",
+    organization: "Microverse, remote",
+    period: "Jan 2022 – Apr 2022",
+    responsibilities: ["Mentored 3 junior web developers through code reviews and technical support."],
     technologies: [],
-    draft: true,
+  },
+  {
+    kind: "Education",
+    role: "Bachelor in Computer Applications (BCA)",
+    organization: "Vedas Campus",
+    period: "Jan 2022 – Nov 2026",
+    responsibilities: ["Four-year degree in information technology and computer applications."],
+    technologies: [],
+  },
+  {
+    kind: "Education",
+    role: "Full-Stack Web Development Program",
+    organization: "Microverse, full-time and remote",
+    period: "Oct 2021 – Jul 2022",
+    responsibilities: [
+      "Completed 1,300+ hours of algorithms, data structures and full-stack development.",
+      "Practised remote pair programming, Git flow and daily stand-ups with an international team.",
+    ],
+    technologies: ["Ruby on Rails", "JavaScript", "React.js", "Redux"],
   },
   {
     kind: "Certification",

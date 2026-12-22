@@ -1,5 +1,5 @@
 import {
-  siCss, siExpress, siFigma, siGit, siGithub, siHtml5, siJavascript, siMongodb, siMysql, siNextdotjs,
+  siCss, siDjango, siExpress, siFigma, siGit, siGithub, siHtml5, siJavascript, siMongodb, siMysql, siNextdotjs,
   siNodedotjs, siPostgresql, siPostman, siPython, siReact, siRedux, siRubyonrails, siTailwindcss, siTypescript,
 } from "simple-icons";
 import type { SkillName } from "@/data/skills";
@@ -19,6 +19,7 @@ const icons: Record<SkillName, Icon> = {
   "Node.js": siNodedotjs,
   "Express.js": siExpress,
   Python: siPython,
+  Django: siDjango,
   "Ruby on Rails": siRubyonrails,
   "REST APIs": {
     hex: "4F7CFF",

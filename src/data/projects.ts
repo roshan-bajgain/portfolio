@@ -120,6 +120,14 @@ export const moreProjects: SmallProject[] = [
     url: "https://github.com/roshan-bajgain/space-travelers",
   },
   {
+    slug: "motorcycle-booking",
+    title: "Motorcycle Booking",
+    shortName: "Motorcycle Booking",
+    description: "Reserve a motorcycle for a test drive. Built by a team of four.",
+    stack: ["React.js", "Redux", "Ruby on Rails"],
+    url: "https://github.com/roshan-bajgain/motorcycle-testdrive-frontend",
+  },
+  {
     slug: "conference",
     title: "Conference App",
     shortName: "Conference App",
