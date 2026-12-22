@@ -2,9 +2,9 @@
 
 My portfolio as a full-stack developer working in React, Next.js, Python and FastAPI.
 
-**[View the live site](https://calm-parfait-f508cb.netlify.app)** · [Resume (PDF)](https://calm-parfait-f508cb.netlify.app/Roshan-Bajgain-Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/roshan-bajgain/)
+**[View the live site](https://roshanbajgain.netlify.app)** · [Resume (PDF)](https://roshanbajgain.netlify.app/Roshan-Bajgain-Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/roshan-bajgain/)
 
-[![Home page of the portfolio in the dark theme](docs/screenshot.jpg)](https://calm-parfait-f508cb.netlify.app)
+[![Home page of the portfolio in the dark theme](docs/screenshot.jpg)](https://roshanbajgain.netlify.app)
 
 ## Features
 
