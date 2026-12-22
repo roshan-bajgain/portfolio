@@ -39,14 +39,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
-      <head>
+      {/* Keep these out of <head>: Netlify adds an HTML comment there on live sites, which breaks React's hydration of it. */}
+      <body>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <noscript>
           {/* Without JavaScript nothing would ever animate in, so show everything. */}
           <style>{`[data-motion]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
-      </head>
-      <body>
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
