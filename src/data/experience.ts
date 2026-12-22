@@ -21,10 +21,10 @@ const entries: TimelineEntry[] = [
     period: "Jan 2026 – Apr 2026",
     responsibilities: [
       "Built responsive pages and reusable React components for an e-commerce site.",
-      "Developed basic REST APIs and connected them to the React front end.",
-      "Learned Django on the job and worked across the front end and back end.",
+      "Developed basic REST APIs in Python and connected them to the React front end.",
+      "Worked across the front end and back end.",
     ],
-    technologies: ["React.js", "Django", "REST APIs"],
+    technologies: ["React.js", "Python", "REST APIs"],
   },
   {
     kind: "Technical support",
@@ -62,7 +62,7 @@ const entries: TimelineEntry[] = [
       "Completed 1,300+ hours of algorithms, data structures and full-stack development.",
       "Practised remote pair programming, Git flow and daily stand-ups with an international team.",
     ],
-    technologies: ["Ruby on Rails", "JavaScript", "React.js", "Redux"],
+    technologies: ["JavaScript", "React.js", "Redux"],
   },
   {
     kind: "Certification",

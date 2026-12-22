@@ -1,6 +1,6 @@
 import {
-  siCss, siDjango, siExpress, siFigma, siGit, siGithub, siHtml5, siJavascript, siMongodb, siMysql, siNextdotjs,
-  siNodedotjs, siPostgresql, siPostman, siPython, siReact, siRedux, siRubyonrails, siTailwindcss, siTypescript,
+  siCss, siFastapi, siFigma, siGit, siGithub, siHtml5, siJavascript, siMongodb, siMysql, siNextdotjs,
+  siPostgresql, siPostman, siPython, siReact, siRedux, siTailwindcss, siTypescript,
 } from "simple-icons";
 import type { SkillName } from "@/data/skills";
 import { cn } from "@/lib/utils";
@@ -16,11 +16,8 @@ const icons: Record<SkillName, Icon> = {
   "Next.js": siNextdotjs,
   Redux: siRedux,
   "Tailwind CSS": siTailwindcss,
-  "Node.js": siNodedotjs,
-  "Express.js": siExpress,
   Python: siPython,
-  Django: siDjango,
-  "Ruby on Rails": siRubyonrails,
+  FastAPI: siFastapi,
   "REST APIs": {
     hex: "4F7CFF",
     path: "M8 3a4 4 0 0 0-4 4v2.5A1.5 1.5 0 0 1 2.500 11H2v2h.5A1.500 1.500 0 0 1 4 14.500V17a4 4 0 0 0 4 4h1v-2H8a2 2 0 0 1-2-2v-2.500A3.500 3.500 0 0 0 4.500 12 3.500 3.500 0 0 0 6 9.500V7a2 2 0 0 1 2-2h1V3H8Zm8 0a4 4 0 0 1 4 4v2.500a1.500 1.500 0 0 0 1.500 1.500h.5v2h-.5a1.500 1.500 0 0 0-1.500 1.500V17a4 4 0 0 1-4 4h-1v-2h1a2 2 0 0 0 2-2v-2.500a3.500 3.500 0 0 1 1.500-2.500A3.500 3.500 0 0 1 18 9.500V7a2 2 0 0 0-2-2h-1V3h1Zm-6.500 8h1.500v2H9.500v-2Zm3.500 0h1.500v2H13v-2Z",

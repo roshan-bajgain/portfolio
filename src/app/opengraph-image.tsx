@@ -28,7 +28,7 @@ export default function OpenGraphImage() {
       <div style={{ display: "flex", flexDirection: "column" }}>
         <div style={{ fontSize: 104, letterSpacing: -4 }}>{site.name}</div>
         <div style={{ fontSize: 42, color: "#93aeff", marginTop: 14 }}>{site.title}</div>
-        <div style={{ fontSize: 30, color: "#a1a7b3", marginTop: 26 }}>React.js, Next.js, Node.js, Python, Ruby on Rails</div>
+        <div style={{ fontSize: 30, color: "#a1a7b3", marginTop: 26 }}>React.js, Next.js, TypeScript, Python, FastAPI</div>
       </div>
     </div>,
     size,

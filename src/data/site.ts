@@ -2,12 +2,12 @@
 export const site = {
   name: "Roshan Bajgain",
   title: "Full-Stack Developer",
-  seoTitle: "Roshan Bajgain | Full-Stack Developer, React.js & Next.js",
+  seoTitle: "Roshan Bajgain | Full-Stack Developer, React.js & Python",
   description:
-    "Roshan Bajgain is a full-stack developer in Nepal who builds responsive web applications with React.js, Next.js, Node.js, Python and Ruby on Rails.",
-  availability: "Open to full-stack and React roles",
+    "Roshan Bajgain is a full-stack developer in Nepal who builds responsive web applications with React.js, Next.js, Python and FastAPI.",
+  availability: "Open to full-stack, React and Python roles",
   heroIntro:
-    "I build web applications end to end: responsive interfaces in React and Next.js, the APIs behind them, and the databases underneath.",
+    "I build web applications end to end: responsive interfaces in React and Next.js, the Python APIs behind them, and the databases underneath.",
   tagline: "Web applications, from the interface to the database.",
   location: "Nepal (UTC+5:45)",
   email: "roshan.bazgain@gmail.com",
