@@ -1,3 +1,4 @@
+import { GitHubStreak } from "@/components/github-streak";
 import { Reveal } from "@/components/motion/reveal";
 import { about } from "@/data/about";
 
@@ -29,6 +30,10 @@ export function About() {
             </Reveal>
           ))}
         </div>
+
+        <Reveal className="lg:col-span-2">
+          <GitHubStreak />
+        </Reveal>
       </div>
     </section>
   );

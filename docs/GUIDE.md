@@ -95,6 +95,16 @@ Lighthouse ran against a local copy, so the published scores can differ a little
 - Each word sits in a box with hidden overflow and slides up into view.
 - The three cards are ordinary HTML tilted with CSS. Choosing a layer lifts the ones above it out of the way. It plays through once by itself, then waits for the visitor.
 
+### Daily GitHub streak (`components/github-streak.tsx`, `app/api/streak/route.ts`, `lib/streak.ts`)
+
+1. The card in About asks the site's own address `/api/streak` for the numbers.
+2. That address reads the public contribution calendar on your GitHub profile and counts the days in a row with at least one contribution. No key is needed.
+3. The answer is kept for an hour, so a new contribution can take about an hour to show after GitHub counts it.
+
+An empty today does not break the streak until the day is over. When no streak is running, the card shows your longest one from the past year instead of a zero. If GitHub can't be read, it shows a link to your profile. The username comes from the GitHub `handle` in `src/data/site.ts`.
+
+GitHub has no official address for this without a key, so if it redesigns the calendar, `parseCalendar` in `lib/streak.ts` is the part to update.
+
 ### Skills (`sections/skills.tsx`)
 
 There are no percentages. `lib/evidence.ts` looks through your projects for each skill and prints the project names under it. When you add a project with "Next.js" in its `stack`, it appears under Next.js automatically.
